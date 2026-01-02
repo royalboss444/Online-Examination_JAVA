@@ -9,4 +9,19 @@ public class User {
     
     public User() {
     }
+    
+    public User(String username, String password, String fullName, String email) {
+        this.username = username;
+        this.password = password;
+        this.fullName = fullName;
+        this.email = email;
+    }
+    
+    public User(int id, String username, String password, String fullName, String email) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.fullName = fullName;
+        this.email = email;
+    }
 }
