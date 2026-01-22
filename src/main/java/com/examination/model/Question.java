@@ -32,4 +32,36 @@ public class Question {
         this.optionD = optionD;
         this.correctAnswer = correctAnswer;
     }
+    
+    public int getId() {
+        return id;
+    }
+    
+    public void setId(int id) {
+        this.id = id;
+    }
+    
+    public String getQuestionText() {
+        return questionText;
+    }
+    
+    public void setQuestionText(String questionText) {
+        this.questionText = questionText;
+    }
+    
+    public String getOptionA() {
+        return optionA;
+    }
+    
+    public void setOptionA(String optionA) {
+        this.optionA = optionA;
+    }
+    
+    public String getOptionB() {
+        return optionB;
+    }
+    
+    public void setOptionB(String optionB) {
+        this.optionB = optionB;
+    }
 }
