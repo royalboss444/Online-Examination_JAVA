@@ -15,4 +15,24 @@ public class ExamSession {
         this.answers = new HashMap<>();
         this.startTime = System.currentTimeMillis();
     }
+    
+    public int getUserId() {
+        return userId;
+    }
+    
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+    
+    public Map<Integer, String> getAnswers() {
+        return answers;
+    }
+    
+    public void setAnswer(int questionId, String answer) {
+        answers.put(questionId, answer);
+    }
+    
+    public String getAnswer(int questionId) {
+        return answers.getOrDefault(questionId, null);
+    }
 }
