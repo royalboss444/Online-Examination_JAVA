@@ -35,4 +35,31 @@ public class ExamSession {
     public String getAnswer(int questionId) {
         return answers.getOrDefault(questionId, null);
     }
+    
+    public long getStartTime() {
+        return startTime;
+    }
+    
+    public void setStartTime(long startTime) {
+        this.startTime = startTime;
+    }
+    
+    public int getDurationMinutes() {
+        return durationMinutes;
+    }
+    
+    public void setDurationMinutes(int durationMinutes) {
+        this.durationMinutes = durationMinutes;
+    }
+    
+    public long getRemainingTimeMillis() {
+        long elapsed = System.currentTimeMillis() - startTime;
+        long total = durationMinutes * 60 * 1000L;
+        return Math.max(0, total - elapsed);
+    }
+    
+    public boolean isExpired() {
+        return getRemainingTimeMillis() == 0;
+    }
 }
+
