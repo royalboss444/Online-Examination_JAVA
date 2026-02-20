@@ -7,6 +7,7 @@ public class DatabaseManager {
     private static DatabaseManager instance;
     
     private DatabaseManager() {
+        initializeDatabase();
     }
     
     public static synchronized DatabaseManager getInstance() {
@@ -14,6 +15,22 @@ public class DatabaseManager {
             instance = new DatabaseManager();
         }
         return instance;
+    }
+    
+    private void initializeDatabase() {
+        try (Connection conn = getConnection()) {
+            String createUsersTable = "CREATE TABLE IF NOT EXISTS users (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "username TEXT UNIQUE NOT NULL, " +
+                    "password TEXT NOT NULL, " +
+                    "full_name TEXT NOT NULL, " +
+                    "email TEXT NOT NULL)";
+            
+            Statement stmt = conn.createStatement();
+            stmt.execute(createUsersTable);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
     
     private Connection getConnection() throws SQLException {
