@@ -26,8 +26,18 @@ public class DatabaseManager {
                     "full_name TEXT NOT NULL, " +
                     "email TEXT NOT NULL)";
             
+            String createQuestionsTable = "CREATE TABLE IF NOT EXISTS questions (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "question_text TEXT NOT NULL, " +
+                    "option_a TEXT NOT NULL, " +
+                    "option_b TEXT NOT NULL, " +
+                    "option_c TEXT NOT NULL, " +
+                    "option_d TEXT NOT NULL, " +
+                    "correct_answer TEXT NOT NULL)";
+            
             Statement stmt = conn.createStatement();
             stmt.execute(createUsersTable);
+            stmt.execute(createQuestionsTable);
         } catch (SQLException e) {
             e.printStackTrace();
         }
