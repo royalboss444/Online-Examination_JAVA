@@ -38,6 +38,10 @@ public class DatabaseManager {
             Statement stmt = conn.createStatement();
             stmt.execute(createUsersTable);
             stmt.execute(createQuestionsTable);
+            
+            if (!hasUsers()) {
+                insertDefaultUsers();
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -45,5 +49,32 @@ public class DatabaseManager {
     
     private Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL);
+    }
+    
+    private boolean hasUsers() throws SQLException {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM users")) {
+            return rs.getInt(1) > 0;
+        }
+    }
+    
+    private void insertDefaultUsers() throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "INSERT INTO users (username, password, full_name, email) VALUES (?, ?, ?, ?)";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            
+            pstmt.setString(1, "admin");
+            pstmt.setString(2, "admin123");
+            pstmt.setString(3, "Administrator");
+            pstmt.setString(4, "admin@example.com");
+            pstmt.executeUpdate();
+            
+            pstmt.setString(1, "student");
+            pstmt.setString(2, "student123");
+            pstmt.setString(3, "John Student");
+            pstmt.setString(4, "student@example.com");
+            pstmt.executeUpdate();
+        }
     }
 }
