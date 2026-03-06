@@ -42,6 +42,9 @@ public class DatabaseManager {
             if (!hasUsers()) {
                 insertDefaultUsers();
             }
+            if (!hasQuestions()) {
+                insertSampleQuestions();
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -55,6 +58,14 @@ public class DatabaseManager {
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM users")) {
+            return rs.getInt(1) > 0;
+        }
+    }
+    
+    private boolean hasQuestions() throws SQLException {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM questions")) {
             return rs.getInt(1) > 0;
         }
     }
@@ -75,6 +86,31 @@ public class DatabaseManager {
             pstmt.setString(3, "John Student");
             pstmt.setString(4, "student@example.com");
             pstmt.executeUpdate();
+        }
+    }
+    
+    private void insertSampleQuestions() throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "INSERT INTO questions (question_text, option_a, option_b, option_c, option_d, correct_answer) VALUES (?, ?, ?, ?, ?, ?)";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            
+            String[][] questions = {
+                {"What is the capital of France?", "London", "Berlin", "Paris", "Madrid", "C"},
+                {"Which programming language is known as 'Write Once, Run Anywhere'?", "Python", "JavaScript", "Java", "C++", "C"},
+                {"What does SQL stand for?", "Structured Query Language", "Simple Query Language", "Standard Query Language", "System Query Language", "A"},
+                {"Which of the following is not a Java primitive type?", "int", "String", "double", "boolean", "B"},
+                {"What is the time complexity of binary search?", "O(n)", "O(log n)", "O(n log n)", "O(1)", "B"}
+            };
+            
+            for (String[] q : questions) {
+                pstmt.setString(1, q[0]);
+                pstmt.setString(2, q[1]);
+                pstmt.setString(3, q[2]);
+                pstmt.setString(4, q[3]);
+                pstmt.setString(5, q[4]);
+                pstmt.setString(6, q[5]);
+                pstmt.executeUpdate();
+            }
         }
     }
 }
