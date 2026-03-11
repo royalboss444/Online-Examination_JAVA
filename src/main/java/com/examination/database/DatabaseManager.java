@@ -1,6 +1,11 @@
 package com.examination.database;
 
+import com.examination.model.Question;
+import com.examination.model.User;
+
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseManager {
     private static final String DB_URL = "jdbc:sqlite:examination.db";
@@ -19,6 +24,7 @@ public class DatabaseManager {
     
     private void initializeDatabase() {
         try (Connection conn = getConnection()) {
+            // Create users table
             String createUsersTable = "CREATE TABLE IF NOT EXISTS users (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "username TEXT UNIQUE NOT NULL, " +
@@ -26,6 +32,7 @@ public class DatabaseManager {
                     "full_name TEXT NOT NULL, " +
                     "email TEXT NOT NULL)";
             
+            // Create questions table
             String createQuestionsTable = "CREATE TABLE IF NOT EXISTS questions (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "question_text TEXT NOT NULL, " +
@@ -39,12 +46,15 @@ public class DatabaseManager {
             stmt.execute(createUsersTable);
             stmt.execute(createQuestionsTable);
             
+            // Insert sample data if tables are empty
             if (!hasUsers()) {
                 insertDefaultUsers();
             }
+            
             if (!hasQuestions()) {
                 insertSampleQuestions();
             }
+            
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -75,12 +85,14 @@ public class DatabaseManager {
             String sql = "INSERT INTO users (username, password, full_name, email) VALUES (?, ?, ?, ?)";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             
+            // Default admin user
             pstmt.setString(1, "admin");
             pstmt.setString(2, "admin123");
             pstmt.setString(3, "Administrator");
             pstmt.setString(4, "admin@example.com");
             pstmt.executeUpdate();
             
+            // Default student user
             pstmt.setString(1, "student");
             pstmt.setString(2, "student123");
             pstmt.setString(3, "John Student");
@@ -99,7 +111,12 @@ public class DatabaseManager {
                 {"Which programming language is known as 'Write Once, Run Anywhere'?", "Python", "JavaScript", "Java", "C++", "C"},
                 {"What does SQL stand for?", "Structured Query Language", "Simple Query Language", "Standard Query Language", "System Query Language", "A"},
                 {"Which of the following is not a Java primitive type?", "int", "String", "double", "boolean", "B"},
-                {"What is the time complexity of binary search?", "O(n)", "O(log n)", "O(n log n)", "O(1)", "B"}
+                {"What is the time complexity of binary search?", "O(n)", "O(log n)", "O(n log n)", "O(1)", "B"},
+                {"Which data structure follows LIFO principle?", "Queue", "Stack", "Array", "LinkedList", "B"},
+                {"What is the default value of boolean in Java?", "true", "false", "0", "null", "B"},
+                {"Which keyword is used to inherit a class in Java?", "implements", "extends", "inherits", "super", "B"},
+                {"What is the size of int in Java?", "16 bits", "32 bits", "64 bits", "8 bits", "B"},
+                {"Which method is used to start a thread in Java?", "run()", "start()", "execute()", "begin()", "B"}
             };
             
             for (String[] q : questions) {
@@ -113,4 +130,5 @@ public class DatabaseManager {
             }
         }
     }
-}
+    
+    }
