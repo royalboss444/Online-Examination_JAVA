@@ -131,4 +131,25 @@ public class DatabaseManager {
         }
     }
     
+    public User authenticateUser(String username, String password) throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, username);
+            pstmt.setString(2, password);
+            
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new User(
+                    rs.getInt("id"),
+                    rs.getString("username"),
+                    rs.getString("password"),
+                    rs.getString("full_name"),
+                    rs.getString("email")
+                );
+            }
+            return null;
+        }
+    }
+    
     }
