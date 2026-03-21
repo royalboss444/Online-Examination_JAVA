@@ -152,4 +152,16 @@ public class DatabaseManager {
         }
     }
     
+    public boolean updateUserProfile(int userId, String fullName, String email) throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "UPDATE users SET full_name = ?, email = ? WHERE id = ?";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, fullName);
+            pstmt.setString(2, email);
+            pstmt.setInt(3, userId);
+            
+            return pstmt.executeUpdate() > 0;
+        }
+    }
+    
     }
