@@ -164,4 +164,15 @@ public class DatabaseManager {
         }
     }
     
+    public boolean updatePassword(int userId, String newPassword) throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "UPDATE users SET password = ? WHERE id = ?";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, newPassword);
+            pstmt.setInt(2, userId);
+            
+            return pstmt.executeUpdate() > 0;
+        }
+    }
+    
     }
