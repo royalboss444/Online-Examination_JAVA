@@ -175,4 +175,24 @@ public class DatabaseManager {
         }
     }
     
+    public User getUserById(int userId) throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "SELECT * FROM users WHERE id = ?";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userId);
+            
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new User(
+                    rs.getInt("id"),
+                    rs.getString("username"),
+                    rs.getString("password"),
+                    rs.getString("full_name"),
+                    rs.getString("email")
+                );
+            }
+            return null;
+        }
+    }
+    
     }
