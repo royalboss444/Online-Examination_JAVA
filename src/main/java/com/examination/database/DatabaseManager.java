@@ -195,4 +195,48 @@ public class DatabaseManager {
         }
     }
     
+    public List<Question> getAllQuestions() throws SQLException {
+        List<Question> questions = new ArrayList<>();
+        try (Connection conn = getConnection()) {
+            String sql = "SELECT * FROM questions";
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+            
+            while (rs.next()) {
+                questions.add(new Question(
+                    rs.getInt("id"),
+                    rs.getString("question_text"),
+                    rs.getString("option_a"),
+                    rs.getString("option_b"),
+                    rs.getString("option_c"),
+                    rs.getString("option_d"),
+                    rs.getString("correct_answer")
+                ));
+            }
+        }
+        return questions;
     }
+    
+    public Question getQuestionById(int questionId) throws SQLException {
+        try (Connection conn = getConnection()) {
+            String sql = "SELECT * FROM questions WHERE id = ?";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, questionId);
+            
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new Question(
+                    rs.getInt("id"),
+                    rs.getString("question_text"),
+                    rs.getString("option_a"),
+                    rs.getString("option_b"),
+                    rs.getString("option_c"),
+                    rs.getString("option_d"),
+                    rs.getString("correct_answer")
+                );
+            }
+            return null;
+        }
+    }
+}
+
