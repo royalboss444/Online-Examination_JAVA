@@ -1,4 +1,4 @@
-    private void handleLogin() {
+    private void showRegisterDialog() {
         // To be implemented
     }
 }
