@@ -1,4 +1,5 @@
-    private void showRegisterDialog() {
-        // To be implemented
+    private void clearFields() {
+        usernameField.setText("");
+        passwordField.setText("");
     }
 }
