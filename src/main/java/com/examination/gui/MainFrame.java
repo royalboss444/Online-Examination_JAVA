@@ -248,7 +248,39 @@ public class MainFrame extends JFrame {
         // Handlers are set up in card creation
     }
     
-        private void startExam() {
-        // To be implemented
+    private void startExam() {
+        int response = JOptionPane.showConfirmDialog(
+            this,
+            "<html><div style='width:400px; padding:10px;'>" +
+            "<h3>Ready to Start?</h3>" +
+            "<p>The exam will start now. You will have <b>30 minutes</b> to complete it.</p>" +
+            "<p><b>Instructions:</b></p>" +
+            "<ul>" +
+            "<li>Once you start, the timer will begin immediately</li>" +
+            "<li>Navigate between questions using Previous/Next buttons</li>" +
+            "<li>You can change your answers anytime before submission</li>" +
+            "<li>The exam will auto-submit when time expires</li>" +
+            "</ul>" +
+            "<p>Are you ready to begin?</p>" +
+            "</div></html>",
+            "Start Examination",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+        
+        if (response == JOptionPane.YES_OPTION) {
+            ExamFrame examFrame = new ExamFrame(currentUser, 30);
+            examFrame.setVisible(true);
+        }
+    }
+    
+    private void updateProfile() {
+        ProfileFrame profileFrame = new ProfileFrame(currentUser);
+        profileFrame.setVisible(true);
+    }
+    
+        private void logout() {
+        dispose();
+        new LoginFrame().setVisible(true);
     }
 }
