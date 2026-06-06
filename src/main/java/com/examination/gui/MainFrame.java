@@ -279,8 +279,18 @@ public class MainFrame extends JFrame {
         profileFrame.setVisible(true);
     }
     
-        private void logout() {
-        dispose();
-        new LoginFrame().setVisible(true);
+    private void logout() {
+        int response = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Confirm Logout",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+        
+        if (response == JOptionPane.YES_OPTION) {
+            dispose();
+            new LoginFrame().setVisible(true);
+        }
     }
 }
