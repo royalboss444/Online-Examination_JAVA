@@ -1,4 +1,4 @@
-    private JPanel createQuestionPanel() {
+    private JPanel createNavigationPanel() {
         return new JPanel();
     }
 }
