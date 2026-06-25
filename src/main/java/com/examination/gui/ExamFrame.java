@@ -1,4 +1,4 @@
-    private JPanel createNavigationPanel() {
+    private JPanel createPalettePanel() {
         return new JPanel();
     }
 }
