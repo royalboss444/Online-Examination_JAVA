@@ -1,4 +1,4 @@
-    private JPanel createPalettePanel() {
-        return new JPanel();
+    private void updatePaletteButton(int index) {
+        // To be implemented
     }
 }
