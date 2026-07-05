@@ -1,4 +1,4 @@
-    private void updatePaletteButton(int index) {
+    private void autoSubmitExam() {
         // To be implemented
     }
 }
