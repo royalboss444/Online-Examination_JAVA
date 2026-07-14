@@ -570,7 +570,43 @@ public class ExamFrame extends JFrame {
         submitExam();
     }
     
-        private void submitExam() {
-        // To be implemented
+    private void submitExam() {
+        saveCurrentAnswer();
+        timer.stop();
+        
+        // Calculate score
+        int correct = 0;
+        int total = questions.size();
+        int answered = 0;
+        
+        for (Question question : questions) {
+            String userAnswer = examSession.getAnswer(question.getId());
+            if (userAnswer != null) {
+                answered++;
+                if (userAnswer.equals(question.getCorrectAnswer())) {
+                    correct++;
+                }
+            }
+        }
+        
+        double percentage = (correct * 100.0) / total;
+        
+        // Show enhanced results
+        showResults(total, correct, answered, percentage);
+        
+        dispose();
+    }
+    
+    private void showResults(int total, int correct, int answered, double percentage) {
+        ResultsFrame resultsFrame = new ResultsFrame(total, correct, answered, percentage);
+        resultsFrame.setVisible(true);
+    }
+    
+    private void closeExam() {
+        saveCurrentAnswer();
+        if (timer != null) {
+            timer.stop();
+        }
+        dispose();
     }
 }
