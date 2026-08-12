@@ -1,4 +1,4 @@
-    private JPanel createStatsCard(int total, int correct, int answered) {
+    private JPanel createButtonPanel() {
         return new JPanel();
     }
 }
